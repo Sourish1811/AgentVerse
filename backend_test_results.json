@@ -1,0 +1,108 @@
+{
+  "timestamp": "2025-11-08T14:41:18.294823",
+  "total_tests": 20,
+  "passed_tests": 16,
+  "success_rate": 80.0,
+  "test_details": [
+    {
+      "test": "User Registration",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "User Login",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get User Profile",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Chat with Travel Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Follow-up Chat with Travel Agent",
+      "success": false,
+      "details": "Request timeout (30s)"
+    },
+    {
+      "test": "Chat with Career Agent",
+      "success": false,
+      "details": "Request timeout (30s)"
+    },
+    {
+      "test": "Chat with Study Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Follow-up Chat with Study Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Chat with Task Agent",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Follow-up Chat with Task Agent",
+      "success": false,
+      "details": "Request timeout (30s)"
+    },
+    {
+      "test": "Get All Conversations",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get Specific Conversation",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Delete Conversation",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Create Task",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Get All Tasks",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Update Task Status to In Progress",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Update Task Status to Completed",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Delete Task",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Invalid Login (Should Fail)",
+      "success": true,
+      "details": ""
+    },
+    {
+      "test": "Unauthorized Access (Should Fail)",
+      "success": false,
+      "details": "Expected 401, got 403 - Not authenticated"
+    }
+  ]
+}
