@@ -265,7 +265,17 @@ async def chat(request: ChatRequest, user_id: str = Depends(get_current_user)):
         ).with_model("openai", "gpt-5")
         
         ai_message = UserMessage(text=request.message)
-        response_text = await chat_session.send_message(ai_message)
+        
+        # Use asyncio.wait_for to handle timeouts gracefully
+        import asyncio
+        try:
+            response_text = await asyncio.wait_for(
+                chat_session.send_message(ai_message),
+                timeout=60.0  # 60 seconds timeout
+            )
+        except asyncio.TimeoutError:
+            response_text = "I apologize, but I'm taking longer than expected to process your request. Please try asking your question in a simpler way, or try again in a moment."
+            logging.warning(f"GPT-5 timeout for conversation {conversation_id}")
         
         # Add AI response to conversation
         await db.conversations.update_one(
@@ -281,9 +291,27 @@ async def chat(request: ChatRequest, user_id: str = Depends(get_current_user)):
             response=response_text,
             agent_type=request.agent_type
         )
+    except HTTPException:
+        raise
     except Exception as e:
         logging.error(f"AI chat error: {str(e)}")
-        raise HTTPException(status_code=500, detail=f"AI service error: {str(e)}")
+        # Provide user-friendly error message
+        error_response = "I encountered an error processing your request. Please try again or rephrase your question."
+        
+        # Add error response to conversation
+        await db.conversations.update_one(
+            {"id": conversation_id},
+            {
+                "$push": {"messages": {"role": "assistant", "content": error_response, "timestamp": datetime.now(timezone.utc).isoformat()}},
+                "$set": {"updated_at": datetime.now(timezone.utc).isoformat()}
+            }
+        )
+        
+        return ChatResponse(
+            conversation_id=conversation_id,
+            response=error_response,
+            agent_type=request.agent_type
+        )
 
 @api_router.get("/conversations", response_model=List[Conversation])
 async def get_conversations(user_id: str = Depends(get_current_user)):
